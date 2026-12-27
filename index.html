@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d29">
+<meta name="description" content="Master Life Command Center — savings, tasks, notes and personal finance in one private workspace.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<title>Master Life Command Center</title>
+<style>
+:root{--ink:#172b27;--muted:#71807a;--green:#102d29;--green2:#1d4940;--gold:#c8a96b;--paper:#f6f4ee;--white:#fff;--line:#e8e5dc;--shadow:0 14px 40px #102d2910}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,a{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--green);color:#f5f0e4;padding:26px 18px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-mark{width:38px;height:38px;border:1px solid #c8a96b88;border-radius:13px;display:grid;place-items:center;color:#e1c78e;font:24px Georgia}.brand strong{font:600 15px Georgia;letter-spacing:1.7px}.brand small{display:block;color:#aabbb2;font-size:10px;letter-spacing:2px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c4d0c9;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;transition:.2s}.nav button:hover,.nav button.active{background:#ffffff14;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.nav .ico{width:22px;text-align:center;color:#d9c18e;font-size:17px}.sidebar-foot{margin-top:auto;padding:15px 12px;border-top:1px solid #ffffff20;color:#aabbb2;font-size:11px}.main{min-width:0}.topbar{height:76px;background:#ffffffc9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,52px);position:sticky;top:0;z-index:4}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.topbar h1{font:600 20px Georgia;margin:2px 0}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 12px;color:var(--muted);font-size:12px}.avatar{width:35px;height:35px;border-radius:50%;background:#e9dfc8;color:#765e31;display:grid;place-items:center;font:600 13px Georgia}.content{padding:clamp(20px,4vw,48px);max-width:1500px;margin:auto}.welcome{background:linear-gradient(115deg,#102d29,#1c4940);color:white;border-radius:22px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;box-shadow:var(--shadow)}.welcome:after{content:"✦";position:absolute;right:5%;top:-55px;font:220px Georgia;color:#ffffff0b}.welcome .eyebrow{color:#d7c18f}.welcome h2{font:500 clamp(28px,4vw,42px)/1.15 Georgia;margin:12px 0 10px;max-width:650px}.welcome p{color:#c5d2ca;margin:0;max-width:600px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 18px #102d2906}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:#a9874c}.stat strong{display:block;font:600 27px Georgia;margin:10px 0 2px}.stat small{color:var(--muted);font-size:11px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}.section-head h3{font:600 22px Georgia;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.app-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 5px 18px #102d2906}.app-symbol{width:46px;height:46px;border-radius:14px;background:#f1ecdf;display:grid;place-items:center;font-size:21px;color:#82683a;flex:none}.app-card h4{margin:1px 0 4px;font:600 18px Georgia}.app-card p{margin:0;color:var(--muted);font-size:12px}.launch{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;color:var(--green);font-size:12px;white-space:nowrap}.launch:hover{background:var(--green);color:white}.privacy{margin-top:20px;border:1px dashed #d8d1bf;border-radius:15px;padding:14px 16px;color:var(--muted);font-size:12px}.view{display:none}.view.active{display:block}.frame-wrap{height:calc(100vh - 77px);min-height:620px;background:#fff}.frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}.mobile-nav{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:68px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#102d29;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -8px 24px #0002}.mobile-nav button{border:0;background:transparent;color:#b8c9c0;display:grid;gap:2px;justify-items:center;font-size:9px;padding:4px 8px}.mobile-nav button.active{color:#e3c98f}.mobile-nav span{font-size:18px}.content{padding:20px 16px 95px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.apps-grid{grid-template-columns:1fr}.frame-wrap{height:calc(100dvh - 130px);min-height:550px}.topbar{padding:0 16px}}
+@media(max-width:390px){.stat{padding:14px}.stat strong{font-size:23px}.pill{display:none}}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px}input[type=search],input[type=url]{display:block;width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:9px 0;font:inherit}table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>MASTER LIFE</strong><small>COMMAND CENTER</small></div></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+  <button data-view="savings"><span class="ico">◉</span>365 Savings</button>
+  <button data-view="tasks"><span class="ico">✓</span>To-Do Atelier</button>
+  <button data-view="notes"><span class="ico">▤</span>Notes Vault</button>
+  <button data-view="finance"><span class="ico">₹</span>Rupee Rush</button>
+  <button data-view="settings"><span class="ico">⚙</span>Settings & Backup</button>
+ </nav>
+ <div class="sidebar-foot">PRIVATE WORKSPACE<br>Data stays in this browser unless you enable your own sync.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">PERSONAL OPERATING SYSTEM</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><span class="pill" id="today"></span><div class="avatar">ML</div></div></header>
+ <section class="view active" id="view-home">
+  <div class="content">
+   <div class="welcome"><div class="eyebrow">YOUR LIFE, IN ONE PLACE</div><h2>Make every day<br>count for something.</h2><p>A calm command center for the things you are building — your savings, your focus, your ideas and your finances.</p></div>
+   <div class="cards">
+    <article class="stat"><div class="stat-head"><span>365 Savings</span><span class="stat-icon">◉</span></div><strong id="saving-count">₹0</strong><small id="saving-sub"></small></article>
+    <article class="stat"><div class="stat-head"><span>Tasks</span><span class="stat-icon">✓</span></div><strong id="task-count">0 / 0</strong><small>Completed tasks</small></article>
+    <article class="stat"><div class="stat-head"><span>Notes vault</span><span class="stat-icon">▤</span></div><strong id="note-count">0</strong><small>Saved notes</small></article>
+    <article class="stat"><div class="stat-head"><span>Rupee Rush</span><span class="stat-icon">₹</span></div><strong id="spend-total">₹0</strong><small>Spent this month, as last synced</small></article>
+   </div>
+   <input type="search" id="search" placeholder="Search tasks, notes and expenses" aria-label="Search"><div id="results"></div><div class="section-head"><h3>Tasks linked to savings boxes</h3></div><div id="linked"></div><div class="section-head"><h3>Last six months</h3></div><table><thead><tr><th>Month</th><th>Saved</th><th>Spent</th><th>Tasks done</th></tr></thead><tbody id="report"></tbody></table><div class="privacy">✦ <b>Data preservation:</b> Existing application storage keys are retained. Each original app runs in its own workspace view, on the same origin, so its existing localStorage and IndexedDB records remain accessible. Keep using the same browser and website origin to retain local data.</div>
+  </div>
+ </section>
+ <section class="view" id="view-savings"><div class="frame-wrap"><iframe title="365 Day Savings Challenge" data-src="apps/savings.html"></iframe></div></section>
+ <section class="view" id="view-tasks"><div class="frame-wrap"><iframe title="Atelier To-Do" data-src="apps/tasks.html"></iframe></div></section>
+ <section class="view" id="view-notes"><div class="frame-wrap"><iframe title="Bespoke Notes" data-src="apps/notes.html"></iframe></div></section>
+ <section class="view" id="view-finance"><div class="frame-wrap"><iframe title="Rupee Rush Expense Tracker" data-src="apps/rupee-rush/index.html"></iframe></div></section>
+ <section class="view" id="view-settings"><div class="content">
+  <div class="welcome"><div class="eyebrow">CONTROL YOUR WORKSPACE</div><h2>Settings &amp; continuity.</h2><p>Configure shared Google Sheets sync and create a portable backup of the data stored by the original applications.</p></div>
+  <div class="section-head"><div><h3>Shared Google Sheets webhook</h3><p>Used by savings, notes and tasks. Set it up with sync.gs.</p></div></div>
+  <div class="app-card" style="display:block"><label for="webhook" style="font-weight:600">Apps Script Web App URL</label><input id="webhook" type="url" placeholder="https://script.google.com/macros/s/…" style="display:block;width:100%;padding:13px;border:1px solid #e8e5dc;border-radius:10px;margin:9px 0"><label for="sheet">Expense Google Sheet link</label><input id="sheet" type="url"><button class="launch" id="save-webhook">Save links</button> <a id="open-sheet" target="_blank" rel="noopener" hidden>Open expense sheet</a><span id="webhook-msg" style="margin-left:10px;color:#71807a;font-size:12px"></span></div>
+  <div class="section-head"><div><h3>Backup &amp; restore</h3><p>Exports the existing browser records without changing their original keys.</p></div></div>
+  <div class="app-card" style="display:block"><p style="margin-bottom:14px">Includes savings, tasks, notes, links and the Rupee Rush database.</p><button class="launch" id="export-backup">Export browser backup</button> <label class="launch" for="import-file" style="display:inline-block;cursor:pointer">Import browser backup</label><input id="import-file" type="file" accept="application/json" hidden><p id="backup-msg" style="font-size:12px;color:#71807a;margin-top:12px"></p></div>
+  <div class="section-head"><div><h3>Original workbook</h3><p>Supplied Rupee Rush Excel workbook retained without modification.</p></div></div>
+  <div class="app-card"><div class="app-symbol">▦</div><div><h4>Rupee-Rush-Original.xlsx</h4><p>Original spreadsheet template included in this package.</p><a href="Rupee-Rush-Original.xlsx" download style="color:#82683a;font-size:12px">Download workbook ↓</a></div></div>
+  <div class="privacy">Important: Browser storage is scoped to the exact origin (domain + protocol + port). If the apps were previously used from a different URL or file:// location, their data will not automatically appear here. Export from the old app first and import/restore where possible. Do not clear browser data before verifying your backup.</div>
+ </div></section>
+</main>
+</div>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+ <button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="savings"><span>◉</span>Save</button><button data-view="tasks"><span>✓</span>Tasks</button><button data-view="notes"><span>▤</span>Notes</button><button data-view="finance"><span>₹</span>Money</button><button data-view="settings"><span>⚙</span>More</button>
+</nav>
+<script src="apps/rupee-rush/core.js"></script><script src="apps/rupee-rush/store.js"></script><script src="hub.js"></script>
+</body></html>
