@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F4C45" />
+  <title>Bespoke Notes — Luxury Journal & Vault</title>
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --gold: #C5A059;
+      --gold-light: #E2C98A;
+      --gold-dark: #9B7834;
+      --emerald: #0F4C45;
+      --emerald-light: #1A6B62;
+      --emerald-soft: rgba(15, 76, 69, 0.08);
+      --text-main: #1C1B18;
+      --text-muted: #666156;
+      --border: rgba(197, 160, 89, 0.34);
+      --shadow: 0 12px 32px rgba(15, 76, 69, 0.07), 0 2px 8px rgba(197, 160, 89, 0.12);
+      --radius: 18px;
+      --easy: #1F7A5C;
+      --medium: #C58C2A;
+      --hard: #9E2A2B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 360px; height: 360px; background: radial-gradient(circle, rgba(197,160,89,0.38), transparent 70%); top: -80px; left: -60px; }
+    .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(15,76,69,0.22), transparent 70%); bottom: -100px; right: -80px; animation-delay: -6s; }
+    .orb-3 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(226,201,138,0.32), transparent 70%); top: 40%; left: 50%; animation-delay: -12s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.12); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 16px 14px 80px; }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { border-color: var(--gold); }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 4px 2px;
+    }
+    .brand h1 { font-size: 1.45rem; letter-spacing: 0.04em; color: var(--emerald); font-weight: 700; }
+    .brand p { font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.8);
+      color: var(--emerald);
+      transition: all 0.2s ease;
+    }
+    .nav-pill.active, .nav-pill:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .motivation-banner {
+      background: linear-gradient(135deg, #0F4C45 0%, #155E55 60%, #1F6F64 100%);
+      color: #FAF8F5;
+      border: 1px solid var(--gold);
+    }
+    .motivation-banner .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .motivation-banner h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; }
+    .motivation-banner p { font-size: 0.85rem; color: rgba(250, 248, 245, 0.88); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--emerald); }
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .progress-wrap { height: 10px; background: rgba(197, 160, 89, 0.18); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .composer-row { display: flex; flex-direction: column; gap: 10px; }
+    input[type="text"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.95);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 76, 69, 0.1);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .composer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .composer-controls select { flex: 1; min-width: 140px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.88); color: var(--emerald); border-color: var(--border); }
+    .btn-danger { background: rgba(158, 42, 43, 0.1); color: var(--hard); border-color: rgba(158, 42, 43, 0.25); }
+
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap; padding: 7px 13px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; border: 1px solid var(--border); background: rgba(255,255,255,0.75);
+      color: var(--text-muted); cursor: pointer;
+    }
+    .tab.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .note-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 6px 18px rgba(15, 76, 69, 0.05);
+      animation: fadeUp 0.3s ease both;
+    }
+    .note-card.pinned { border: 1.5px solid var(--gold); background: linear-gradient(180deg, #FFFCF4 0%, #FFFFFF 100%); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .note-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .note-title { font-size: 1rem; font-weight: 700; color: var(--emerald); word-break: break-word; }
+    .tier-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: #fff; }
+    .tier-idea { background: var(--easy); }
+    .tier-finance { background: var(--gold-dark); }
+    .tier-priority { background: var(--hard); }
+    .note-body { font-size: 0.88rem; color: var(--text-main); white-space: pre-wrap; word-break: break-word; flex: 1; }
+    .note-meta {
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem;
+      color: var(--text-muted); padding-top: 8px; border-top: 1px dashed rgba(197, 160, 89, 0.35);
+    }
+    .note-actions { display: flex; gap: 6px; }
+    .icon-btn { background: var(--emerald-soft); border: none; border-radius: 8px; padding: 5px 8px; font-size: 0.75rem; cursor: pointer; color: var(--emerald); font-weight: 600; }
+    .icon-btn.del { color: var(--hard); background: rgba(158, 42, 43, 0.08); }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 16px; }
+
+    .data-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--emerald); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; border: 1px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2); transition: transform 0.3s ease; z-index: 999; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Bespoke Notes</h1>
+        <p>Luxury Journal &amp; Vault</p>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-pill" href="hub.html">Master Hub</a>
+        <a class="nav-pill" href="index.html">Savings</a>
+        <a class="nav-pill" href="todo.html">To-Do</a>
+        <a class="nav-pill active" href="notes.html">Notes</a>
+        <a class="nav-pill" href="rupee-rush.html">Rupee Rush</a>
+      </nav>
+    </header>
+
+    <section class="card motivation-banner">
+      <span class="badge">Daily Focus</span>
+      <h2>You are progressing towards your goal, buddy! Keep it up!</h2>
+      <p id="dailyQuote">"A clear mind writes the future. Capture your ideas, review your progress, and stay disciplined."</p>
+    </section>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Notes</div></div>
+        <div class="stat-box"><div class="stat-value" id="statPinned">0</div><div class="stat-label">Pinned</div></div>
+        <div class="stat-box"><div class="stat-value" id="statGoal">0 / 30</div><div class="stat-label">Monthly Goal</div></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+        <span>Next Milestone Treat (30 Notes)</span><span id="progressLabel">0%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="composer-row">
+        <input type="hidden" id="editNoteId" value="" />
+        <input type="text" id="noteTitle" placeholder="Note title (e.g., Monthly Budget Idea, Book Summary)..." maxlength="100" />
+        <textarea id="noteBody" placeholder="Write your thoughts, reflections, or plans here..."></textarea>
+        <div class="composer-controls">
+          <select id="noteCategory" aria-label="Category">
+            <option value="idea">Idea / Personal (Easy)</option>
+            <option value="finance">Finance / Goals (Medium)</option>
+            <option value="priority">Priority / Urgent (Hard)</option>
+          </select>
+          <button class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+          <button class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input type="text" id="searchInput" placeholder="Search notes by title or content..." />
+      <div class="tabs" id="filterTabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="pinned">Pinned</button>
+        <button class="tab" data-filter="idea">Ideas</button>
+        <button class="tab" data-filter="finance">Finance</button>
+        <button class="tab" data-filter="priority">Priority</button>
+      </div>
+    </section>
+
+    <section class="notes-grid" id="notesGrid"></section>
+
+    <section class="card" style="margin-top: 22px;">
+      <h3 style="font-size:0.95rem; color:var(--emerald); margin-bottom:8px;">Google Sheets Auto-Sync &amp; Backup</h3>
+      <input type="url" id="webhookUrlInput" placeholder="Paste your Google Apps Script /exec Webhook URL here..." />
+      <div class="data-grid">
+        <button class="btn btn-primary" id="syncNowBtn">Sync to Google Sheet</button>
+        <button class="btn btn-gold" id="copySheetsBtn">Copy for Sheets</button>
+        <button class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+        <button class="btn btn-outline" id="exportJsonBtn">Export JSON</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger" id="resetBtn">Reset All</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'luxury_notes_vault_v1';
+    const WEBHOOK_KEY = 'master_gsheet_webhook_v1';
+    const QUOTES = [
+      '"Small written plans turn into big financial and personal wins."',
+      '"Document the journey today so you can celebrate the milestones tomorrow."',
+      '"Clarity creates confidence. Keep your thoughts organized and focused."',
+      '"Consistency beats intensity. One clear note a day builds mastery."'
+    ];
+
+    let state = { notes: [], filter: 'all', search: '' };
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
+        }
+        $('webhookUrlInput').value = localStorage.getItem(WEBHOOK_KEY) || '';
+      } catch (e) {}
+      $('dailyQuote').textContent = QUOTES[new Date().getDate() % QUOTES.length];
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ notes: state.notes }));
+    }
+
+    function categoryLabel(cat) {
+      if (cat === 'finance') return 'Finance';
+      if (cat === 'priority') return 'Priority';
+      return 'Idea';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const total = state.notes.length;
+      const pinned = state.notes.filter(n => n.pinned).length;
+      const pct = Math.min(100, Math.round((total / 30) * 100));
+
+      $('statTotal').textContent = total;
+      $('statPinned').textContent = pinned;
+      $('statGoal').textContent = `${Math.min(total, 30)} / 30`;
+      $('progressLabel').textContent = `${pct}%`;
+      $('progressBar').style.width = `${pct}%`;
+
+      const q = state.search.trim().toLowerCase();
+      let list = state.notes.filter(n => {
+        if (state.filter === 'pinned' && !n.pinned) return false;
+        if (['idea', 'finance', 'priority'].includes(state.filter) && n.category !== state.filter) return false;
+        if (q && !(n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updatedAt - a.updatedAt);
+
+      const grid = $('notesGrid');
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No notes found. Write your first note above!</div>`;
+        return;
+      }
+
+      list.forEach(note => {
+        const el = document.createElement('article');
+        el.className = `note-card${note.pinned ? ' pinned' : ''}`;
+        const dateStr = new Date(note.updatedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        el.innerHTML = `
+          <div class="note-head">
+            <div class="note-title">${escapeHtml(note.title)}</div>
+            <span class="tier-badge tier-${escapeHtml(note.category)}">${categoryLabel(note.category)}</span>
+          </div>
+          <div class="note-body">${escapeHtml(note.body)}</div>
+          <div class="note-meta">
+            <span>${note.pinned ? 'Pinned · ' : ''}${dateStr}</span>
+            <div class="note-actions">
+              <button class="icon-btn" data-action="pin" data-id="${escapeHtml(note.id)}">${note.pinned ? 'Unpin' : 'Pin'}</button>
+              <button class="icon-btn" data-action="edit" data-id="${escapeHtml(note.id)}">Edit</button>
+              <button class="icon-btn del" data-action="delete" data-id="${escapeHtml(note.id)}">Del</button>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function resetComposer() {
+      $('editNoteId').value = '';
+      $('noteTitle').value = '';
+      $('noteBody').value = '';
+      $('noteCategory').value = 'idea';
+      $('saveNoteBtn').textContent = 'Save Note';
+      $('cancelEditBtn').style.display = 'none';
+    }
+
+    $('saveNoteBtn').addEventListener('click', () => {
+      const title = $('noteTitle').value.trim();
+      const body = $('noteBody').value.trim();
+      const category = $('noteCategory').value;
+      const editId = $('editNoteId').value;
+      if (!title && !body) { showToast('Write a title or note first!'); return; }
+
+      if (editId) {
+        const idx = state.notes.findIndex(n => n.id === editId);
+        if (idx !== -1) state.notes[idx] = { ...state.notes[idx], title: title || 'Untitled Note', body, category, updatedAt: Date.now() };
+        showToast('Note updated!');
+      } else {
+        state.notes.unshift({
+          id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: title || 'Untitled Note', body, category, pinned: false,
+          createdAt: Date.now(), updatedAt: Date.now()
+        });
+        showToast('Note saved!');
+      }
+      saveState(); resetComposer(); render();
+    });
+
+    $('cancelEditBtn').addEventListener('click', resetComposer);
+
+    $('notesGrid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const note = state.notes.find(n => n.id === btn.dataset.id);
+      if (!note) return;
+
+      if (btn.dataset.action === 'pin') {
+        note.pinned = !note.pinned; saveState(); render();
+        showToast(note.pinned ? 'Note pinned!' : 'Note unpinned');
+      } else if (btn.dataset.action === 'edit') {
+        $('editNoteId').value = note.id;
+        $('noteTitle').value = note.title;
+        $('noteBody').value = note.body;
+        $('noteCategory').value = note.category;
+        $('saveNoteBtn').textContent = 'Update Note';
+        $('cancelEditBtn').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (btn.dataset.action === 'delete' && confirm('Delete this note?')) {
+        state.notes = state.notes.filter(n => n.id !== note.id); saveState(); render(); showToast('Note deleted');
+      }
+    });
+
+    $('filterTabs').addEventListener('click', e => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.filter = tab.dataset.filter;
+      render();
+    });
+
+    $('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+    $('webhookUrlInput').addEventListener('change', e => localStorage.setItem(WEBHOOK_KEY, e.target.value.trim()));
+
+    $('syncNowBtn').addEventListener('click', async () => {
+      const url = $('webhookUrlInput').value.trim();
+      if (!url) { showToast('Paste your Apps Script URL first'); return; }
+      localStorage.setItem(WEBHOOK_KEY, url);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            type: 'notes',
+            items: state.notes.map(n => ({
+              id: n.id, title: n.title, category: n.category,
+              pinned: n.pinned, body: n.body,
+              updatedDate: new Date(n.updatedAt).toISOString().slice(0, 10)
+            }))
+          })
+        });
+        const data = await res.json();
+        showToast(data.ok ? `Synced ${data.upserted} notes!` : 'Sync error');
+      } catch (err) {
+        showToast('Sync failed — check URL/network');
+      }
+    });
+
+    $('copySheetsBtn').addEventListener('click', async () => {
+      const rows = [['Date', 'Title', 'Category', 'Pinned', 'Content']];
+      state.notes.forEach(n => rows.push([new Date(n.updatedAt).toISOString().slice(0, 10), n.title.replace(/\t|\n/g, ' '), categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body.replace(/\t|\n/g, ' ')]));
+      try { await navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')); showToast('Copied for Google Sheets!'); }
+      catch (e) { showToast('Copy failed — use Export CSV'); }
+    });
+
+    $('exportCsvBtn').addEventListener('click', () => {
+      const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+      const rows = [['Date', 'Title', 'Category', 'Pinned', 'Content']];
+      state.notes.forEach(n => rows.push([new Date(n.updatedAt).toISOString().slice(0, 10), n.title, categoryLabel(n.category), n.pinned ? 'Yes' : 'No', n.body]));
+      downloadFile(rows.map(r => r.map(esc).join(',')).join('\n'), 'bespoke-notes.csv', 'text/csv');
+      showToast('CSV exported!');
+    });
+
+    $('exportJsonBtn').addEventListener('click', () => {
+      downloadFile(JSON.stringify({ notes: state.notes }, null, 2), 'bespoke-notes-backup.json', 'application/json');
+      showToast('JSON exported!');
+    });
+
+    $('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.notes)) { state.notes = parsed.notes; saveState(); render(); showToast('Backup restored!'); }
+          else showToast('Invalid JSON format');
+        } catch (err) { showToast('Error reading file'); }
+      };
+      reader.readAsText(file);
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (confirm('Delete ALL notes?')) { state.notes = []; saveState(); render(); showToast('All notes cleared'); }
+    });
+
+    function downloadFile(content, filename, type) {
+      const url = URL.createObjectURL(new Blob([content], { type }));
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+    }
+
+    loadState(); render();
+  </script>
+</body>
+</html>
