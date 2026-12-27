@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F4C45" />
+  <title>The Rupee Coin Jar — 365 Day Visual Tracker</title>
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --gold: #C5A059;
+      --gold-light: #E2C98A;
+      --gold-dark: #9B7834;
+      --copper: #B86B35;
+      --copper-light: #E09A64;
+      --emerald: #0F4C45;
+      --emerald-light: #1A6B62;
+      --text-main: #1C1B18;
+      --text-muted: #666156;
+      --border: rgba(197, 160, 89, 0.38);
+      --shadow: 0 14px 36px rgba(15, 76, 69, 0.08), 0 3px 10px rgba(197, 160, 89, 0.14);
+      --radius: 20px;
+      --easy: #1F7A5C;
+      --medium: #C58C2A;
+      --hard: #9E2A2B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; animation: drift 18s ease-in-out infinite alternate; }
+    .orb-1 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(224,154,100,0.38), transparent 70%); top: -100px; left: -60px; }
+    .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(15,76,69,0.22), transparent 70%); bottom: -120px; right: -80px; animation-delay: -7s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.1); }
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 14px 12px 80px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .brand h1 { font-size: 1.45rem; color: var(--emerald); }
+    .brand p { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none; font-size: 0.75rem; font-weight: 600; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.85);
+      color: var(--emerald);
+    }
+    .nav-pill.active, .nav-pill:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .card {
+      background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+
+    .motivation {
+      background: linear-gradient(135deg, #0F4C45 0%, #165E55 65%, #1E6D62 100%);
+      color: #FAF8F5; border: 1.5px solid var(--gold);
+    }
+    .motivation .tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-light); }
+    .motivation h2 { font-size: 1.12rem; margin: 3px 0; }
+    .motivation p { font-size: 0.84rem; color: rgba(250,248,245,0.9); }
+
+    .meta-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 12px;
+    }
+    .meta-box label { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+    input[type="text"], input[type="date"], input[type="url"], select {
+      width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.88rem; color: var(--text-main); outline: none;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; }
+    .stat .val { font-size: 1.15rem; font-weight: 700; color: var(--emerald); }
+    .stat .lbl { font-size: 0.66rem; text-transform: uppercase; color: var(--text-muted); }
+
+    .progress-wrap { height: 10px; background: rgba(197,160,89,0.2); border-radius: 999px; overflow: hidden; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--copper), var(--gold), var(--emerald));
+      transition: width 0.45s ease;
+    }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tab {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: var(--text-muted); cursor: pointer;
+    }
+    .tab.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .btn {
+      padding: 8px 13px; border-radius: 11px; font-size: 0.8rem; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #fff; }
+    .btn-outline { background: #fff; color: var(--emerald); border-color: var(--border); }
+    .btn-danger { background: rgba(158,42,43,0.1); color: var(--hard); border-color: rgba(158,42,43,0.25); }
+
+    /* Jar Frame */
+    .jar-wrapper {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 18px 12px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow-x: auto;
+    }
+    .jar-rim {
+      max-width: 720px;
+      margin: 0 auto 10px;
+      height: 22px;
+      border: 2.5px solid #3A3732;
+      border-radius: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(58,55,50,0.28) 0 3px,
+        transparent 3px 11px
+      );
+    }
+    .jar-body {
+      max-width: 760px;
+      margin: 0 auto;
+      border: 2.5px solid #3A3732;
+      border-top: none;
+      border-radius: 0 0 46px 46px;
+      padding: 16px 12px 22px;
+      background: linear-gradient(180deg, rgba(250,248,245,0.45) 0%, rgba(224,154,100,0.08) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .coin-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .coin {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      border: 1.8px solid #8A8478;
+      background: #FAF8F5;
+      color: #3A3732;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.25s ease;
+      position: relative;
+      user-select: none;
+    }
+    .coin:hover { transform: translateY(-2px) scale(1.06); z-index: 2; }
+    .coin.tier-easy { border-color: var(--easy); }
+    .coin.tier-medium { border-color: var(--medium); }
+    .coin.tier-hard { border-color: var(--hard); }
+
+    .coin.filled {
+      background: radial-gradient(circle at 30% 28%, var(--copper-light), var(--copper) 65%, #7F431B 100%);
+      border-color: var(--gold-dark);
+      color: #FFFDF8;
+      box-shadow: inset 0 0 0 1.5px rgba(255,245,220,0.45), 0 2px 5px rgba(127,67,27,0.28);
+    }
+    .coin.milestone-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--gold-dark);
+      pointer-events: none;
+    }
+    .coin.pulse {
+      animation: coinPulse 1.1s ease 2;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 5px rgba(15,76,69,0.28);
+    }
+    @keyframes coinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    .coin.dimmed { opacity: 0.22; }
+
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      font-size: 0.74rem; color: var(--text-muted); margin-top: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--emerald); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; border: 1px solid var(--gold); transition: transform 0.3s ease; z-index: 999;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .coin { width: 28px; height: 28px; flex: 0 0 28px; font-size: 0.58rem; }
+      .coin-row { gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>The Rupee Coin Jar</h1>
+        <p>Fill from the bottom up · Each coin = ₹1 × Scale</p>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-pill" href="hub.html">Hub</a>
+        <a class="nav-pill" href="index.html">Grid</a>
+        <a class="nav-pill active" href="coin-jar-365.html">Coin Jar</a>
+        <a class="nav-pill" href="todo.html">To-Do</a>
+        <a class="nav-pill" href="notes.html">Notes</a>
+      </nav>
+    </header>
+
+    <section class="card motivation">
+      <span class="tag">Daily Coin Check-In</span>
+      <h2>You are progressing towards your goal, buddy! Keep it up!</h2>
+      <p id="milestoneMsg">Tap any coin in the jar to mark down that rupee—or let "Pick Random Coin" choose today's deposit.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta-row">
+        <div class="meta-box">
+          <label for="savingFor">Saving For</label>
+          <input type="text" id="savingFor" placeholder="e.g., Emergency Reserve / Treat" />
+        </div>
+        <div class="meta-box">
+          <label for="scaleSelect">Scale &amp; Currency</label>
+          <select id="scaleSelect">
+            <option value="inr1">Indian Rupee 1x (₹1–₹365 · ₹66,795)</option>
+            <option value="inr10">Indian Rupee 10x (₹10–₹3,650 · ₹6,67,950)</option>
+            <option value="usd1">US Dollar 1x ($1–$365 · $66,795)</option>
+            <option value="usd001">US Dollar Penny ($0.01–$3.65 · $667.95)</option>
+          </select>
+        </div>
+        <div class="meta-box">
+          <label for="doneOn">Done On (Date)</label>
+          <input type="date" id="doneOn" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><div class="val" id="statSaved">₹0</div><div class="lbl">Saved</div></div>
+        <div class="stat"><div class="val" id="statLeft">₹66,795</div><div class="lbl">Remaining</div></div>
+        <div class="stat"><div class="val" id="statCount">0 / 365</div><div class="lbl">Coins Filled</div></div>
+        <div class="stat"><div class="val" id="statPct">0%</div><div class="lbl">Jar Full</div></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="tabs" id="tierTabs">
+          <button class="tab active" data-tier="all">All (365)</button>
+          <button class="tab" data-tier="open">Open</button>
+          <button class="tab" data-tier="filled">Filled</button>
+          <button class="tab" data-tier="easy">Easy (1–122)</button>
+          <button class="tab" data-tier="medium">Medium (123–244)</button>
+          <button class="tab" data-tier="hard">Hard (245–365)</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="pickRandomBtn">Pick Random Coin</button>
+          <button class="btn btn-outline" id="syncBtn">Sync Sheet</button>
+          <button class="btn btn-danger" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="jar-wrapper">
+        <div class="jar-rim" aria-hidden="true"></div>
+        <div class="jar-body" id="jarBody"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:var(--copper);"></i> Marked Rupee (Filled)</span>
+        <span><i class="dot" style="border:2px solid var(--easy); background:#fff;"></i> Easy (1–122)</span>
+        <span><i class="dot" style="border:2px solid var(--medium); background:#fff;"></i> Medium (123–244)</span>
+        <span><i class="dot" style="border:2px solid var(--hard); background:#fff;"></i> Hard (245–365)</span>
+        <span><i class="dot" style="border:1.5px dashed var(--gold-dark); background:#fff;"></i> 30-Day Milestone</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'coin_jar_365_v1';
+    const WEBHOOK_KEY = 'master_gsheet_webhook_v1';
+    const MILESTONES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
+    const SCALES = {
+      inr1: { symbol: '₹', mult: 1, decimals: 0, code: 'INR_1X' },
+      inr10: { symbol: '₹', mult: 10, decimals: 0, code: 'INR_10X' },
+      usd1: { symbol: '$', mult: 1, decimals: 0, code: 'USD_1X' },
+      usd001: { symbol: '$', mult: 0.01, decimals: 2, code: 'USD_001X' }
+    };
+
+    // Row sizes matching the visual jar silhouette (bottom-up: index 0 is bottom row)
+    const ROW_SIZES = [
+      15, 16, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 15, 8
+    ]; // sum = 365
+
+    let state = {
+      goal: '',
+      scale: 'inr1',
+      doneOn: new Date().toISOString().slice(0, 10),
+      filled: {}, // { [boxNumber]: 'YYYY-MM-DD' }
+      filter: 'all'
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast'); t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function formatMoney(num) {
+      const s = SCALES[state.scale] || SCALES.inr1;
+      return s.symbol + num.toLocaleString('en-IN', {
+        minimumFractionDigits: s.decimals,
+        maximumFractionDigits: s.decimals
+      });
+    }
+
+    function getTier(n) {
+      if (n <= 122) return 'easy';
+      if (n <= 244) return 'medium';
+      return 'hard';
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw) state = { ...state, ...raw };
+      } catch (e) {}
+      $('savingFor').value = state.goal || '';
+      $('scaleSelect').value = state.scale || 'inr1';
+      $('doneOn').value = state.doneOn || new Date().toISOString().slice(0, 10);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function buildJarRows() {
+      const rows = [];
+      let current = 1;
+      for (const size of ROW_SIZES) {
+        const row = [];
+        for (let i = 0; i < size && current <= 365; i++) {
+          row.push(current++);
+        }
+        rows.push(row);
+      }
+      return rows.reverse(); // top row = 358..365, bottom row = 1..15
+    }
+
+    function render() {
+      const s = SCALES[state.scale] || SCALES.inr1;
+      const totalPossible = 66795 * s.mult;
+      const filledNums = Object.keys(state.filled).map(Number);
+      const saved = filledNums.reduce((acc, n) => acc + n * s.mult, 0);
+      const remaining = Math.max(0, totalPossible - saved);
+      const pct = ((filledNums.length / 365) * 100).toFixed(1);
+
+      $('statSaved').textContent = formatMoney(saved);
+      $('statLeft').textContent = formatMoney(remaining);
+      $('statCount').textContent = `${filledNums.length} / 365`;
+      $('statPct').textContent = `${pct}%`;
+      $('progressBar').style.width = `${pct}%`;
+
+      const nextMilestone = MILESTONES.find(m => filledNums.length < m);
+      $('milestoneMsg').textContent = nextMilestone
+        ? `Next 30-day treat milestone: ${nextMilestone} coins (${nextMilestone - filledNums.length} coins left).`
+        : 'All 365 coins in your jar are filled! Time for your grand celebration treat.';
+
+      const jarBody = $('jarBody');
+      jarBody.innerHTML = '';
+
+      buildJarRows().forEach(rowNums => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'coin-row';
+
+        rowNums.forEach(n => {
+          const isFilled = Boolean(state.filled[n]);
+          const tier = getTier(n);
+          let match = true;
+          if (state.filter === 'open') match = !isFilled;
+          else if (state.filter === 'filled') match = isFilled;
+          else if (['easy', 'medium', 'hard'].includes(state.filter)) match = tier === state.filter;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.coin = n;
+          btn.className = `coin tier-${tier}${isFilled ? ' filled' : ''}${MILESTONES.includes(n) ? ' milestone-ring' : ''}${match ? '' : ' dimmed'}`;
+          btn.title = `Coin ${n} (${formatMoney(n * s.mult)})${isFilled ? ' · Filled ' + state.filled[n] : ''}`;
+          btn.textContent = n;
+          btn.addEventListener('click', () => toggleCoin(n));
+          rowEl.appendChild(btn);
+        });
+
+        jarBody.appendChild(rowEl);
+      });
+    }
+
+    function toggleCoin(n) {
+      if (state.filled[n]) {
+        delete state.filled[n];
+        showToast(`Unmarked coin #${n}`);
+      } else {
+        state.filled[n] = $('doneOn').value || new Date().toISOString().slice(0, 10);
+        const s = SCALES[state.scale] || SCALES.inr1;
+        showToast(`Marked ₹${(n * s.mult).toLocaleString('en-IN')} (Coin #${n})!`);
+      }
+      saveState();
+      render();
+    }
+
+    $('savingFor').addEventListener('input', e => { state.goal = e.target.value; saveState(); });
+    $('scaleSelect').addEventListener('change', e => { if (Object.keys(state.filled).length) { e.target.value = state.scale; showToast('Reset the jar before changing currency or multiplier'); return; } state.scale = e.target.value; saveState(); render(); });
+    $('doneOn').addEventListener('change', e => { state.doneOn = e.target.value; saveState(); });
+
+    $('tierTabs').addEventListener('click', e => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.filter = tab.dataset.tier;
+      render();
+    });
+
+    $('pickRandomBtn').addEventListener('click', () => {
+      const openCoins = [];
+      for (let n = 1; n <= 365; n++) {
+        if (!state.filled[n]) {
+          if (state.filter === 'easy' && n > 122) continue;
+          if (state.filter === 'medium' && (n < 123 || n > 244)) continue;
+          if (state.filter === 'hard' && n < 245) continue;
+          openCoins.push(n);
+        }
+      }
+      if (!openCoins.length) { showToast('No open coins in this filter!'); return; }
+      const chosen = openCoins[Math.floor(Math.random() * openCoins.length)];
+      const el = document.querySelector(`.coin[data-coin="${chosen}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('pulse');
+        setTimeout(() => el.classList.remove('pulse'), 2400);
+      }
+      const s = SCALES[state.scale] || SCALES.inr1;
+      if (confirm(`Picked Coin #${chosen} (${formatMoney(chosen * s.mult)}). Mark it down now?`)) {
+        toggleCoin(chosen);
+      }
+    });
+
+    $('syncBtn').addEventListener('click', async () => {
+      const url = localStorage.getItem(WEBHOOK_KEY) || '';
+      if (!url) { showToast('Add Webhook URL in Master Hub first'); return; }
+      const s = SCALES[state.scale] || SCALES.inr1;
+      const items = Object.entries(state.filled).map(([boxNumber, completedDate]) => ({
+        id: `jar-${boxNumber}`,
+        boxNumber: Number(boxNumber),
+        tier: getTier(Number(boxNumber)),
+        amount: Number(boxNumber) * s.mult,
+        currency: s.code,
+        goal: state.goal,
+        completedDate
+      }));
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'savings', items, goal: state.goal, currency: s.code })
+        });
+        const data = await res.json();
+        showToast(data.ok ? `Synced ${data.upserted} coins!` : 'Sync error');
+      } catch (e) {
+        showToast('Sync failed — check network');
+      }
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (confirm('Clear all filled coins in the jar?')) {
+        state.filled = {};
+        saveState();
+        render();
+        showToast('Jar reset');
+      }
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>

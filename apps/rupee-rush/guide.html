@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Rupee Rush guide</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" crossorigin="anonymous">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main>
+<a class="btn" href="index.html">Back to the app</a>
+<h1>Rupee Rush guide</h1>
+<p>Do steps 1 to 5 once, in order. Use a computer for steps 1 to 4.</p>
+<nav aria-label="Guide"><ul>
+<li><a class="btn" href="#sheet">1. Make the sheet</a></li><li><a class="btn" href="#github">2. GitHub</a></li><li><a class="btn" href="#render">3. Render</a></li><li><a class="btn" href="#connect">4. Connect and test</a></li><li><a class="btn" href="#phone">5. Phones</a></li>
+<li><a class="btn" href="#use">How to use</a></li><li><a class="btn" href="#limits">Change limits and categories</a></li><li><a class="btn" href="#update">Update the app</a></li><li><a class="btn" href="#old">Bring in old rows</a></li><li><a class="btn" href="#fix">Fix a problem</a></li><li><a class="btn" href="#checklist">Phone checklist</a></li>
+</ul></nav>
+
+<section id="sheet"><h2>1. Make the Google Sheet and Form</h2>
+<div class="note">Use your <b>personal Gmail</b>, not an office account. Office accounts often block the setting "Anyone" in step 14.</div>
+<h3>Put the script in</h3>
+<ol>
+<li>Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. A blank sheet opens.</li>
+<li>Click <b>Untitled spreadsheet</b> at the top left and type <code>Rupee Rush</code>.</li>
+<li>Click <b>Extensions</b>, then <b>Apps Script</b>. A new browser tab opens with a few lines of code.</li>
+<li>Click inside that code. Press <b>Ctrl+A</b>, then <b>Delete</b>, so it is empty.</li>
+<li>Come back here and click this button:<br><button type="button" class="btn main" id="copy">Copy the script</button> <span id="copied" role="status"></span>
+<textarea id="code" readonly aria-label="The script" spellcheck="false"></textarea></li>
+<li>Go to the Apps Script tab, click in the empty area and press <b>Ctrl+V</b>.</li>
+<li>Press <b>Ctrl+S</b> to save.</li>
+</ol>
+<h3>Let it build everything</h3>
+<ol start="8">
+<li>Go back to the sheet's tab and press <b>F5</b> to reload. Wait about 10 seconds. A new menu, <b>Rupee Rush</b>, appears after "Help".</li>
+<li>Click <b>Rupee Rush</b>, then <b>1. Set up everything</b>.</li>
+<li>Google asks for permission. Click <b>OK</b> (or <b>Continue</b>) and choose your account. You will see <b>"Google hasn't verified this app"</b>. That is normal: the app is the script you just pasted, and only you use it. Click <b>Advanced</b>, then <b>Go to Untitled project (unsafe)</b>, tick everything if asked, and click <b>Allow</b>.</li>
+<li>Click <b>Rupee Rush</b>, then <b>1. Set up everything</b> once more. Wait up to a minute. The tabs and the Google Form are made, and a box shows <b>your token</b>.</li>
+<li>Click the token, press <b>Ctrl+C</b>, and paste it into Notepad for now. Treat it like a password.</li>
+</ol>
+<h3>Switch it on for the app</h3>
+<ol start="13">
+<li>Go to the Apps Script tab. At the top right click <b>Deploy</b>, then <b>New deployment</b>. Click the <b>gear</b> next to "Select type" and choose <b>Web app</b>.</li>
+<li>Set <b>Execute as</b> to <b>Me</b>, and <b>Who has access</b> to <b>Anyone</b>. Your sheet stays private: "Anyone" can only knock on the door, and the token is the key.</li>
+<li>Click <b>Deploy</b>. Under "Web app", click <b>Copy</b> next to the URL that ends in <code>/exec</code>. Paste it into Notepad under the token.</li>
+</ol>
+</section>
+
+<section id="github"><h2>2. Put the files on GitHub</h2>
+<ol>
+<li>Put all the app files in one folder on your computer. If you have them as a zip, right-click it and choose <b>Extract All</b>. There are no folders inside: you should see <code>index.html</code> straight away.</li>
+<li>If the five icon files are missing, double-click <a href="make-icons.html">make-icons.html</a>, click <b>Make the icons</b>, choose <b>Allow</b> if the browser asks about several downloads, and move the five files from Downloads into that folder.</li>
+<li>Open <a href="https://github.com" target="_blank" rel="noopener">github.com</a> in Chrome or Edge and sign in (or click <b>Sign up</b>; it is free).</li>
+<li>Click the <b>+</b> at the top right, then <b>New repository</b>.</li>
+<li>In <b>Repository name</b> type <code>rupee-rush</code>. Choose <b>Private</b>. Turn on <b>Add README</b>. Click <b>Create repository</b>.</li>
+<li>Click <b>Add file</b>, then <b>Upload files</b>.</li>
+<li>In your folder press <b>Ctrl+A</b> to select every file, and drag them onto the page. Wait until the list stops growing.</li>
+<li>Click the green <b>Commit changes</b> button.</li>
+<li>Check: <code>index.html</code>, <code>app.js</code> and <code>sw.js</code> are listed on the first page, not inside a folder.</li>
+</ol>
+<p>Your token and your expenses are not in these files.</p>
+</section>
+
+<section id="render"><h2>3. Put it online with Render</h2>
+<ol>
+<li>Open <a href="https://dashboard.render.com" target="_blank" rel="noopener">dashboard.render.com</a> and sign in.</li>
+<li>Click <b>New</b> at the top right, then <b>Static Site</b>.</li>
+<li>Click <b>GitHub</b> (or <b>Connect GitHub</b>). Choose <b>Only select repositories</b>, pick <b>rupee-rush</b>, and click <b>Install</b> or <b>Save</b>. Then click <b>rupee-rush</b> in the list.</li>
+<li>Fill in the page:
+<table><tr><th>Field</th><th>What to enter</th></tr><tr><td>Name</td><td>rupee-rush (add a few letters if it is taken)</td></tr><tr><td>Branch</td><td>main</td></tr><tr><td>Root Directory</td><td>leave empty</td></tr><tr><td>Build Command</td><td>leave empty</td></tr><tr><td>Publish Directory</td><td><code>.</code> (one full stop)</td></tr></table></li>
+<li>Click <b>Deploy Static Site</b>. Wait until it says <b>Live</b>.</li>
+<li>Click the address at the top, like <code>https://rupee-rush-abcd.onrender.com</code>. That is your app. Bookmark it.</li>
+</ol>
+<h3>If Render gives trouble</h3>
+<ul>
+<li><b>Netlify:</b> sign in, open <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> and drag the folder with the app files onto the page. GitHub is not needed.</li>
+<li><b>Cloudflare Pages:</b> sign in at dash.cloudflare.com, open <b>Workers & Pages</b>, choose <b>Create</b>, then <b>Pages</b>, then <b>Upload assets</b>, and drag the folder with the app files in.</li>
+</ul>
+</section>
+
+<section id="connect"><h2>4. Connect the app and test it with ₹1</h2>
+<ol>
+<li>Open your app's address. Click <b>Connect my sheet</b>.</li>
+<li>Paste the <b>Web app address</b> (ends in /exec) and the <b>Token</b> from Notepad. Click <b>Connect</b>. It should say "Connected. 13 categories".</li>
+<li>Click <b>Pay</b>. Enter amount <b>1</b>, pick any category and sub-category, pick UPI, and type <code>TEST</code> in Notes. Click <b>Pay ₹1</b>.</li>
+<li>Within about 15 seconds you should see <b>IN YOUR SHEET ✓</b> with a row number.</li>
+<li>Open your Google Sheet, tab <b>Expense Log</b>. The TEST row is there. The <b>Dashboard</b> tab shows ₹1 spent.</li>
+<li>In the app, open <b>Settings</b>. "Check against your Dashboard" should start with ✓.</li>
+<li><b>Now delete the test row:</b> in Expense Log, right-click its row number on the left, then <b>Delete row</b>. In the app, tap <b>In sheet ✓</b> at the top to refresh.</li>
+</ol>
+</section>
+
+<section id="phone"><h2>5. Put it on your phones</h2>
+<p>On the computer, open the app's <b>Settings</b> and click <b>Copy the connect link</b>. Send it only to yourself (a Gmail draft works well). It contains your token.</p>
+<h3>Samsung S21 FE (Chrome)</h3>
+<ol><li>Open the connect link in <b>Chrome</b> and tap <b>Yes, connect</b>.</li><li>Tap the three dots at the top right, then <b>Add to Home screen</b>, then <b>Install</b>.</li><li>Open Rupee Rush from your home screen.</li></ol>
+<h3>iPhone (Safari)</h3>
+<ol><li>Open your app's normal address in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Rupee Rush from the home screen. An iPhone keeps this copy separate from Safari, so connect it here: go to <b>Settings</b>, paste the connect link into <b>Web app address</b>, leave the token empty, and tap <b>Connect</b>.</li></ol>
+</section>
+
+<section id="use"><h2>How to use</h2>
+<table>
+<tr><th>To do this</th><th>Do this</th></tr>
+<tr><td>Add an expense</td><td>Tap <b>Pay</b>. Amount, category, sub-category, how you paid. Tap <b>Pay ₹…</b>.</td></tr>
+<tr><td>Add an old expense</td><td>In Pay, change the <b>Date</b> and <b>Time</b>. It counts in the month of that date.</td></tr>
+<tr><td>Know it is saved</td><td>Green <b>IN YOUR SHEET ✓</b> means it was found in the sheet. Yellow means it is safe on this phone and waiting. Red means it is not in the sheet yet, and it says why.</td></tr>
+<tr><td>Use it with no internet</td><td>Add expenses as usual. The top of the screen shows how many are waiting. On iPhone, open the app once when you are online so they can go.</td></tr>
+<tr><td>See a category</td><td>Tap its tile, or open <b>Deeds</b>.</td></tr>
+<tr><td>See another month</td><td>Use ‹ and › at the top.</td></tr>
+<tr><td>Fix or delete an expense</td><td>Change or delete the row in the <b>Expense Log</b> tab, then tap <b>In sheet ✓</b> in the app.</td></tr>
+<tr><td>Get an Excel or CSV file</td><td><b>Log</b>, then <b>Download Excel</b> or <b>Download CSV</b>, for the month on screen.</td></tr>
+</table>
+<h3>What the board means</h3>
+<ul>
+<li>The colour in a tile rises as you spend. Yellow label: 80% or more is used (<b>NEAR LIMIT</b>). Red label: over the limit (<b>OVER LIMIT</b>). Exactly on the limit is still NEAR.</li>
+<li><b>New month</b> shows how the month started. <b>Time out</b> lists categories over their limit. <b>Piggy bank</b> shows where money is spare, from the 10th on.</li>
+<li><b>Daily limit</b> is the total limit divided by 30. <b>Without EMI and savings</b> is what is really there for daily life.</li>
+</ul></section>
+
+<section id="limits"><h2>Change limits and categories</h2>
+<p>Everything is in your Google Sheet. After a change, tap <b>In sheet ✓</b> at the top of the app.</p>
+<ul>
+<li><b>Change a limit:</b> tab <b>Spending Limits</b>, yellow column <b>Monthly Limit</b>. A category's limit is the sum of its sub-categories. Write 0 for "no limit".</li>
+<li><b>Rename a sub-category:</b> change the name in Spending Limits. Rows already in Expense Log keep the old name, so change those too (Ctrl+H).</li>
+<li><b>Add a sub-category:</b> go to the first empty row under the list. Type the main category, the new name and the limit in the first three columns only.</li>
+<li><b>Add a main category:</b> do the same with a new main category name. It is added to Setup and the Dashboard by itself. In <b>Setup</b> you can give it an icon and a colour. There is room for 24.</li>
+<li><b>Rename a main category:</b> change it on every row in Spending Limits and in Setup. Then add the old and new name in Setup under <b>Old name</b> and <b>New category</b>, so old rows still count.</li>
+<li><b>Payment methods:</b> tab <b>Setup</b>, column <b>Payment methods</b>.</li>
+<li><b>Fixed costs:</b> in Setup, "Yes" under <b>Fixed cost?</b> leaves a category out of "Without EMI and savings".</li>
+<li><b>Dashboard month:</b> in cell B2 of the Dashboard type any date in the month you want. To go back to the current month, type <code>=TODAY()</code>.</li>
+</ul></section>
+
+<section id="update"><h2>Update the app later</h2>
+<ol><li>On GitHub, open <b>rupee-rush</b>, click <b>Add file</b>, then <b>Upload files</b>.</li><li>Drag the new files in and click <b>Commit changes</b>. Same names are replaced.</li><li>Render puts it online by itself. If it does not, open the site on Render and click <b>Manual Deploy</b>, then <b>Deploy latest commit</b>.</li><li>In the app a yellow box says a new version is ready. Tap <b>Update now</b>.</li></ol>
+<p>If you change files yourself, also change the number in the line <code>var VERSION</code> near the top of <code>sw.js</code>, or phones will keep the old copy.</p>
+<h3>If the script changes</h3>
+<ol><li>Paste the new script over the old one in Apps Script and press Ctrl+S.</li><li>Click <b>Deploy</b>, then <b>Manage deployments</b>, then the <b>pencil</b>.</li><li>Under <b>Version</b> choose <b>New version</b>, then click <b>Deploy</b>. The address stays the same.</li></ol></section>
+
+<section id="old"><h2>Bring in old rows</h2>
+<ol><li>In your old sheet, copy the rows from "Form responses 1" (columns Timestamp, Amount, Main Category, Subcategory, Payment Method, Notes, Date, Time). Leave out the heading row.</li><li>In the new sheet, open <b>Form responses 1</b>, click cell <b>A2</b> (or the first empty row) and paste with <b>Ctrl+Shift+V</b>.</li><li>Click <b>Rupee Rush</b>, then <b>Bring in form answers now</b>.</li></ol>
+<p>Each row is copied to Expense Log once. Old names like Food, Travel or EMI are changed to the new ones. Rows with no sub-category show as "No sub-category".</p></section>
+
+<section id="fix"><h2>Fix a problem</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>The app looks old or stuck</td><td>App <b>Settings</b>, then <b>Get a fresh copy</b>. Waiting expenses are kept.</td></tr>
+<tr><td>Still old</td><td>First check that nothing is waiting. Android: hold the app icon, <b>App info</b>, <b>Storage</b>, <b>Clear data</b>. iPhone: remove the app from the home screen and add it again. This also removes the connection and <b>any expense still waiting</b>, so connect again afterwards.</td></tr>
+<tr><td>"The token is wrong"</td><td>In the sheet: <b>Rupee Rush</b>, <b>2. Show my token</b>. Paste it again in Settings.</td></tr>
+<tr><td>"Google answered with a page, not data"</td><td>Apps Script, <b>Deploy</b>, <b>Manage deployments</b>, pencil. Set access to <b>Anyone</b>, version to <b>New version</b>, and click <b>Deploy</b>.</td></tr>
+<tr><td>Phone lost, or token leaked</td><td>In the sheet: <b>Rupee Rush</b>, <b>Make a new token</b>. All old devices are locked out at once.</td></tr>
+<tr><td>Dashboard says money is "in no category"</td><td>A row in Expense Log has a category that is not in Spending Limits. Correct its name.</td></tr>
+</table>
+<h3>Backup way, without the script</h3>
+<p>The app uses the Google Form by itself if the script fails twice, and the row still has to be found in the sheet before it says saved. If the script can never run, choose <b>Form and shared sheet</b> in Settings. The pre-filled form link is in the <b>Setup</b> tab. You must then set the sheet to <b>Share</b>, <b>Anyone with the link</b>, <b>Viewer</b>, which means anyone with that link can read your expenses.</p></section>
+
+<section id="checklist"><h2>Phone checklist</h2>
+<p>Do this once on each phone. These checks need the real phone.</p>
+<ul class="check">
+<li><label><input type="checkbox"><span><b>S21 FE:</b> installs from Chrome, opens full screen with the auto icon</span></label></li>
+<li><label><input type="checkbox"><span><b>S21 FE:</b> aeroplane mode on, add ₹1 TEST, close the app fully, open it: still shows "1 waiting"</span></label></li>
+<li><label><input type="checkbox"><span><b>S21 FE:</b> aeroplane mode off: turns to "In sheet ✓", and there is one row in the sheet, not two</span></label></li>
+<li><label><input type="checkbox"><span><b>S21 FE:</b> turn the phone sideways on Board and Pay: nothing is cut off</span></label></li>
+<li><label><input type="checkbox"><span><b>S21 FE:</b> dark mode on: the app stays white and readable</span></label></li>
+<li><label><input type="checkbox"><span><b>S21 FE:</b> on slow mobile data, a payment ends in ✓ or in a clear message, never in silence</span></label></li>
+<li><label><input type="checkbox"><span><b>iPhone:</b> added from Safari, opens full screen, nothing hides under the notch or the bottom bar</span></label></li>
+<li><label><input type="checkbox"><span><b>iPhone:</b> aeroplane mode on, add ₹1 TEST, close and reopen: still "1 waiting". Aeroplane mode off with the app open: turns to ✓</span></label></li>
+<li><label><input type="checkbox"><span><b>iPhone:</b> sideways and dark mode look right, and the number pad opens for Amount</span></label></li>
+<li><label><input type="checkbox"><span><b>Both:</b> TEST rows deleted from Expense Log</span></label></li>
+</ul></section>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>
+ 
